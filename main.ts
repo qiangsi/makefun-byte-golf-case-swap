@@ -1,11 +1,9 @@
 import fs from "node:fs";
 
-const file = fs.readdirSync("/input")[0];
-const text = fs.readFileSync(`/input/${file}`, "latin1");
+const name = fs.readdirSync("/input")[0];
+const data = fs.readFileSync(`/input/${name}`, "latin1");
 fs.writeFileSync(
-  `/output/${file.replace(/\.in$/, ".out")}`,
-  text.replace(/[a-z]/gi, (letter) =>
-    String.fromCharCode(letter.charCodeAt(0) ^ 32),
-  ),
+  `/output/${name.replace(/\.in$/, ".out")}`,
+  data.replace(/[a-z]/gi, (ch) => String.fromCharCode(ch.charCodeAt(0) ^ 32)),
   "latin1",
 );
